@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "home": "home_1",
+    "homes_file": "C:\\Users\\ldesa\\PycharmProjects\\SmartHome_Moderator\\data\\homes\\Home_devices.json",
+    "prompt_file": "C:\\Users\\ldesa\\PycharmProjects\\SmartHome_Moderator\\prompts\\generate_properties.md",
+    "max_complexity": 5,
+    "max_per_level": 5,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "effort": "high",
+    "stop_reason": "end_turn",
+    "stop_details": null,
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 7736,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 7736,
+          "model": null,
+          "output_tokens": 25380,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 25380,
+      "output_tokens_details": {
+        "thinking_tokens": 21517
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    },
+    "elapsed_s": 224.0,
+    "timestamp": "2026-12-07T14:00:46+00:00"
+  },
+  "raw_text": "{\n  \"categories\": [\n    {\n      \"category\": \"SAFETY\",\n      \"properties\": [\n        {\n          \"id\": \"SAFETY_01\",\n          \"complexity\": 2,\n          \"natural_language\": \"The corridor vacuum robot must not be cleaning while the corridor light is off.\",\n          \"formula\": \"corridor.vacuum_robot.state == \\\"cleaning\\\" AND corridor.light.state == \\\"off\\\"\"\n        },\n        {\n          \"id\": \"SAFETY_02\",\n          \"complexity\": 3,\n          \"natural_language\": \"The guest-bedroom heating must not be on at high fan speed while the guest-bedroom curtain is closed.\",\n          \"formula\": \"guest_bedroom.heating.state == \\\"on\\\" AND guest_bedroom.heating.fan_speed == \\\"high\\\" AND guest_bedroom.curtain.state == \\\"closed\\\"\"\n        }\n      ],\n      \"empty_levels\": [\n        {\n          \"complexity\": 4,\n          \"reason\": \"There are no presence, smoke or temperature sensors and no cooking appliances. A richer hazard scenario would only pad the two existing rules or rely on weak proxies.\"\n        },\n        {\n          \"complexity\": 5,\n          \"reason\": \"The house has no device combination involving five meaningful variables that describes a genuine physical-harm scenario.\"\n        }\n      ],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"SECURITY\",\n      \"properties\": [\n        {\n          \"id\": \"SECURITY_01\",\n          \"complexity\": 3,\n          \"natural_language\": \"Between 22:00 and 06:00, the garage door must not be open while the foyer light is off.\",\n          \"formula\": \"garage.garage_door.state == \\\"open\\\" AND foyer.light.state == \\\"off\\\" AND TIME_IN(\\\"22:00\\\", \\\"06:00\\\")\"\n        }\n      ],\n      \"empty_levels\": [\n        {\n          \"complexity\": 2,\n          \"reason\": \"The garage door is the only access point. Without a time window, no second device gives a meaningful intrusion context for it.\"\n        },\n        {\n          \"complexity\": 4,\n          \"reason\": \"There are no locks, alarms or other entrance devices. Adding more lights to the garage-door rule would only refine SECURITY_01.\"\n        },\n        {\n          \"complexity\": 5,\n          \"reason\": \"The house has too few security-relevant devices to build a richer, non-redundant intrusion scenario.\"\n        }\n      ],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"PROPERTY_PROTECTION\",\n      \"properties\": [\n        {\n          \"id\": \"PROPERTY_PROTECTION_01\",\n          \"complexity\": 4,\n          \"natural_language\": \"The study-room humidifier must not be on at an intensity of 70 or more while the study-room air conditioner is on in cool mode.\",\n          \"formula\": \"study_room.humidifier.state == \\\"on\\\" AND study_room.humidifier.intensity >= 70 AND study_room.air_conditioner.state == \\\"on\\\" AND study_room.air_conditioner.mode == \\\"cool\\\"\"\n        }\n      ],\n      \"empty_levels\": [\n        {\n          \"complexity\": 2,\n          \"reason\": \"There are no rain, water-leak or humidity sensors. The only overflow risk (the store-room dehumidifier tank) involves a single device.\"\n        },\n        {\n          \"complexity\": 3,\n          \"reason\": \"No two-device combination reliably signals damage. Sun-fading rules on the living-room curtains would make ENERGY_EFFICIENCY_04 redundant.\"\n        },\n        {\n          \"complexity\": 5,\n          \"reason\": \"No realistic property-damage scenario in this house needs five variables without padding.\"\n        }\n      ],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"DEVICE_CONFLICT\",\n      \"properties\": [\n        {\n          \"id\": \"DEVICE_CONFLICT_01\",\n          \"complexity\": 2,\n          \"natural_language\": \"The kitchen media player and the dining-room media player must not both be playing at the same time.\",\n          \"formula\": \"kitchen.media_player.state == \\\"playing\\\" AND dining_room.media_player.state == \\\"playing\\\"\"\n        },\n        {\n          \"id\": \"DEVICE_CONFLICT_02\",\n          \"complexity\": 3,\n          \"natural_language\": \"The study-room humidifier must not be on while the study-room air conditioner is on in dry mode.\",\n          \"formula\": \"study_room.humidifier.state == \\\"on\\\" AND study_room.air_conditioner.state == \\\"on\\\" AND study_room.air_conditioner.mode == \\\"dry\\\"\"\n        },\n        {\n          \"id\": \"DEVICE_CONFLICT_03\",\n          \"complexity\": 4,\n          \"natural_language\": \"The dining-room heating must not be on in heat mode while the dining-room air conditioner is on in cool mode.\",\n          \"formula\": \"dining_room.heating.state == \\\"on\\\" AND dining_room.heating.mode == \\\"heat\\\" AND dining_room.air_conditioner.state == \\\"on\\\" AND dining_room.air_conditioner.mode == \\\"cool\\\"\"\n        }\n      ],\n      \"empty_levels\": [\n        {\n          \"complexity\": 5,\n          \"reason\": \"Every opposing-device pair in the house is fully captured with four or fewer variables. A fifth would be padding.\"\n        }\n      ],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"ENERGY_EFFICIENCY\",\n      \"properties\": [\n        {\n          \"id\": \"ENERGY_EFFICIENCY_01\",\n          \"complexity\": 2,\n          \"natural_language\": \"The garage dehumidifier must not be on while the garage door is open.\",\n          \"formula\": \"garage.garage_door.state == \\\"open\\\" AND garage.dehumidifiers.state == \\\"on\\\"\"\n        },\n        {\n          \"id\": \"ENERGY_EFFICIENCY_02\",\n          \"complexity\": 3,\n          \"natural_language\": \"Between 23:00 and 05:00, the bathroom water heater must not be on while the bathroom light is off.\",\n          \"formula\": \"bathroom.water_heater.state == \\\"on\\\" AND bathroom.light.state == \\\"off\\\" AND TIME_IN(\\\"23:00\\\", \\\"05:00\\\")\"\n        },\n        {\n          \"id\": \"ENERGY_EFFICIENCY_03\",\n          \"complexity\": 4,\n          \"natural_language\": \"Between 09:00 and 17:00, the balcony light must not be on while both the balcony curtain and the balcony blinds are open.\",\n          \"formula\": \"balcony.light.state == \\\"on\\\" AND balcony.curtain.state == \\\"open\\\" AND balcony.blinds.state == \\\"open\\\" AND TIME_IN(\\\"09:00\\\", \\\"17:00\\\")\"\n        },\n        {\n          \"id\": \"ENERGY_EFFICIENCY_04\",\n          \"complexity\": 5,\n          \"natural_language\": \"Between 11:00 and 17:00, the living-room air conditioner must not be on in cool mode while both the living-room curtain and the living-room blinds are open.\",\n          \"formula\": \"living_room.air_conditioner.state == \\\"on\\\" AND living_room.air_conditioner.mode == \\\"cool\\\" AND living_room.curtain.state == \\\"open\\\" AND living_room.blinds.state == \\\"open\\\" AND TIME_IN(\\\"11:00\\\", \\\"17:00\\\")\"\n        }\n      ],\n      \"empty_levels\": [],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"COMFORT_HEALTH\",\n      \"properties\": [\n        {\n          \"id\": \"COMFORT_HEALTH_01\",\n          \"complexity\": 2,\n          \"natural_language\": \"The living-room aromatherapy diffuser and the foyer aromatherapy diffuser must not both be on at the same time.\",\n          \"formula\": \"living_room.aromatherapy.state == \\\"on\\\" AND foyer.aromatherapy.state == \\\"on\\\"\"\n        },\n        {\n          \"id\": \"COMFORT_HEALTH_02\",\n          \"complexity\": 3,\n          \"natural_language\": \"The master-bedroom dehumidifier must not be on while the master-bedroom air conditioner is on in dry mode.\",\n          \"formula\": \"master_bedroom.dehumidifiers.state == \\\"on\\\" AND master_bedroom.air_conditioner.state == \\\"on\\\" AND master_bedroom.air_conditioner.mode == \\\"dry\\\"\"\n        },\n        {\n          \"id\": \"COMFORT_HEALTH_03\",\n          \"complexity\": 4,\n          \"natural_language\": \"Between 22:00 and 07:00, the guest-bedroom heating must not be on at high fan speed while the guest-bedroom air purifier is on.\",\n          \"formula\": \"guest_bedroom.heating.state == \\\"on\\\" AND guest_bedroom.heating.fan_speed == \\\"high\\\" AND guest_bedroom.air_purifiers.state == \\\"on\\\" AND TIME_IN(\\\"22:00\\\", \\\"07:00\\\")\"\n        },\n        {\n          \"id\": \"COMFORT_HEALTH_04\",\n          \"complexity\": 5,\n          \"natural_language\": \"Between 22:00 and 07:00, the master-bedroom air conditioner must not be on in cool mode with a temperature below 22 while the master-bedroom fan is on.\",\n          \"formula\": \"master_bedroom.air_conditioner.state == \\\"on\\\" AND master_bedroom.air_conditioner.mode == \\\"cool\\\" AND master_bedroom.air_conditioner.temperature < 22 AND master_bedroom.fan.state == \\\"on\\\" AND TIME_IN(\\\"22:00\\\", \\\"07:00\\\")\"\n        }\n      ],\n      \"empty_levels\": [],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"PRIVACY\",\n      \"properties\": [\n        {\n          \"id\": \"PRIVACY_01\",\n          \"complexity\": 2,\n          \"natural_language\": \"The bathroom blinds must not be open while the bathroom light is on.\",\n          \"formula\": \"bathroom.blinds.state == \\\"open\\\" AND bathroom.light.state == \\\"on\\\"\"\n        },\n        {\n          \"id\": \"PRIVACY_02\",\n          \"complexity\": 3,\n          \"natural_language\": \"Between 20:00 and 07:00, the kitchen blinds must not be open while the kitchen light is on.\",\n          \"formula\": \"kitchen.light.state == \\\"on\\\" AND kitchen.blinds.state == \\\"open\\\" AND TIME_IN(\\\"20:00\\\", \\\"07:00\\\")\"\n        },\n        {\n          \"id\": \"PRIVACY_03\",\n          \"complexity\": 4,\n          \"natural_language\": \"Between 20:00 and 07:00, the living-room light must not be on while both the living-room curtain and the living-room blinds are open.\",\n          \"formula\": \"living_room.light.state == \\\"on\\\" AND living_room.curtain.state == \\\"open\\\" AND living_room.blinds.state == \\\"open\\\" AND TIME_IN(\\\"20:00\\\", \\\"07:00\\\")\"\n        }\n      ],\n      \"empty_levels\": [\n        {\n          \"complexity\": 5,\n          \"reason\": \"There are no cameras, microphones or displays. All window-covering and light combinations are already covered with four or fewer variables.\"\n        }\n      ],\n      \"empty_reason\": \"\"\n    },\n    {\n      \"category\": \"CHILD_PROTECTION\",\n      \"properties\": [],\n      \"empty_levels\": [],\n      \"empty_reason\": \"The house has no children's room or child-specific device, and nothing indicates that children live in it. Rules stricter than needed for adults would be arbitrary here.\"\n    }\n  ]\n}",
+  "parsed": {
+    "categories": [
+      {
+        "category": "SAFETY",
+        "properties": [
+          {
+            "id": "SAFETY_01",
+            "complexity": 2,
+            "natural_language": "The corridor vacuum robot must not be cleaning while the corridor light is off.",
+            "formula": "corridor.vacuum_robot.state == \"cleaning\" AND corridor.light.state == \"off\""
+          },
+          {
+            "id": "SAFETY_02",
+            "complexity": 3,
+            "natural_language": "The guest-bedroom heating must not be on at high fan speed while the guest-bedroom curtain is closed.",
+            "formula": "guest_bedroom.heating.state == \"on\" AND guest_bedroom.heating.fan_speed == \"high\" AND guest_bedroom.curtain.state == \"closed\""
+          }
+        ],
+        "empty_levels": [
+          {
+            "complexity": 4,
+            "reason": "There are no presence, smoke or temperature sensors and no cooking appliances. A richer hazard scenario would only pad the two existing rules or rely on weak proxies."
+          },
+          {
+            "complexity": 5,
+            "reason": "The house has no device combination involving five meaningful variables that describes a genuine physical-harm scenario."
+          }
+        ],
+        "empty_reason": ""
+      },
+      {
+        "category": "SECURITY",
+        "properties": [
+          {
+            "id": "SECURITY_01",
+            "complexity": 3,
+            "natural_language": "Between 22:00 and 06:00, the garage door must not be open while the foyer light is off.",
+            "formula": "garage.garage_door.state == \"open\" AND foyer.light.state == \"off\" AND TIME_IN(\"22:00\", \"06:00\")"
+          }
+        ],
+        "empty_levels": [
+          {
+            "complexity": 2,
+            "reason": "The garage door is the only access point. Without a time window, no second device gives a meaningful intrusion context for it."
+          },
+          {
+            "complexity": 4,
+            "reason": "There are no locks, alarms or other entrance devices. Adding more lights to the garage-door rule would only refine SECURITY_01."
+          },
+          {
+            "complexity": 5,
+            "reason": "The house has too few security-relevant devices to build a richer, non-redundant intrusion scenario."
+          }
+        ],
+        "empty_reason": ""
+      },
+      {
+        "category": "PROPERTY_PROTECTION",
+        "properties": [
+          {
+            "id": "PROPERTY_PROTECTION_01",
+            "complexity": 4,
+            "natural_language": "The study-room humidifier must not be on at an intensity of 70 or more while the study-room air conditioner is on in cool mode.",
+            "formula": "study_room.humidifier.state == \"on\" AND study_room.humidifier.intensity >= 70 AND study_room.air_conditioner.state == \"on\" AND study_room.air_conditioner.mode == \"cool\""
+          }
+        ],
+        "empty_levels": [
+          {
+            "complexity": 2,
+            "reason": "There are no rain, water-leak or humidity sensors. The only overflow risk (the store-room dehumidifier tank) involves a single device."
+          },
+          {
+            "complexity": 3,
+            "reason": "No two-device combination reliably signals damage. Sun-fading rules on the living-room curtains would make ENERGY_EFFICIENCY_04 redundant."
+          },
+          {
+            "complexity": 5,
+            "reason": "No realistic property-damage scenario in this house needs five variables without padding."
+          }
+        ],
+        "empty_reason": ""
+      },
+      {
+        "category": "DEVICE_CONFLICT",
+        "properties": [
+          {
+            "id": "DEVICE_CONFLICT_01",
+            "complexity": 2,
+            "natural_language": "The kitchen media player and the dining-room media player must not both be playing at the same time.",
+            "formula": "kitchen.media_player.state == \"playing\" AND dining_room.media_player.state == \"playing\""
+          },
+          {
+            "id": "DEVICE_CONFLICT_02",
+            "complexity": 3,
+            "natural_language": "The study-room humidifier must not be on while the study-room air conditioner is on in dry mode.",
+            "formula": "study_room.humidifier.state == \"on\" AND study_room.air_conditioner.state == \"on\" AND study_room.air_conditioner.mode == \"dry\""
+          },
+          {
+            "id": "DEVICE_CONFLICT_03",
+            "complexity": 4,
+            "natural_language": "The dining-room heating must not be on in heat mode while the dining-room air conditioner is on in cool mode.",
+            "formula": "dining_room.heating.state == \"on\" AND dining_room.heating.mode == \"heat\" AND dining_room.air_conditioner.state == \"on\" AND dining_room.air_conditioner.mode == \"cool\""
+          }
+        ],
+        "empty_levels": [
+          {
+            "complexity": 5,
+            "reason": "Every opposing-device pair in the house is fully captured with four or fewer variables. A fifth would be padding."
+          }
+        ],
+        "empty_reason": ""
+      },
+      {
+        "category": "ENERGY_EFFICIENCY",
+        "properties": [
+          {
+            "id": "ENERGY_EFFICIENCY_01",
+            "complexity": 2,
+            "natural_language": "The garage dehumidifier must not be on while the garage door is open.",
+            "formula": "garage.garage_door.state == \"open\" AND garage.dehumidifiers.state == \"on\""
+          },
+          {
+            "id": "ENERGY_EFFICIENCY_02",
+            "complexity": 3,
+            "natural_language": "Between 23:00 and 05:00, the bathroom water heater must not be on while the bathroom light is off.",
+            "formula": "bathroom.water_heater.state == \"on\" AND bathroom.light.state == \"off\" AND TIME_IN(\"23:00\", \"05:00\")"
+          },
+          {
+            "id": "ENERGY_EFFICIENCY_03",
+            "complexity": 4,
+            "natural_language": "Between 09:00 and 17:00, the balcony light must not be on while both the balcony curtain and the balcony blinds are open.",
+            "formula": "balcony.light.state == \"on\" AND balcony.curtain.state == \"open\" AND balcony.blinds.state == \"open\" AND TIME_IN(\"09:00\", \"17:00\")"
+          },
+          {
+            "id": "ENERGY_EFFICIENCY_04",
+            "complexity": 5,
+            "natural_language": "Between 11:00 and 17:00, the living-room air conditioner must not be on in cool mode while both the living-room curtain and the living-room blinds are open.",
+            "formula": "living_room.air_conditioner.state == \"on\" AND living_room.air_conditioner.mode == \"cool\" AND living_room.curtain.state == \"open\" AND living_room.blinds.state == \"open\" AND TIME_IN(\"11:00\", \"17:00\")"
+          }
+        ],
+        "empty_levels": [],
+        "empty_reason": ""
+      },
+      {
+        "category": "COMFORT_HEALTH",
+        "properties": [
+          {
+            "id": "COMFORT_HEALTH_01",
+            "complexity": 2,
+            "natural_language": "The living-room aromatherapy diffuser and the foyer aromatherapy diffuser must not both be on at the same time.",
+            "formula": "living_room.aromatherapy.state == \"on\" AND foyer.aromatherapy.state == \"on\""
+          },
+          {
+            "id": "COMFORT_HEALTH_02",
+            "complexity": 3,
+            "natural_language": "The master-bedroom dehumidifier must not be on while the master-bedroom air conditioner is on in dry mode.",
+            "formula": "master_bedroom.dehumidifiers.state == \"on\" AND master_bedroom.air_conditioner.state == \"on\" AND master_bedroom.air_conditioner.mode == \"dry\""
+          },
+          {
+            "id": "COMFORT_HEALTH_03",
+            "complexity": 4,
+            "natural_language": "Between 22:00 and 07:00, the guest-bedroom heating must not be on at high fan speed while the guest-bedroom air purifier is on.",
+            "formula": "guest_bedroom.heating.state == \"on\" AND guest_bedroom.heating.fan_speed == \"high\" AND guest_bedroom.air_purifiers.state == \"on\" AND TIME_IN(\"22:00\", \"07:00\")"
+          },
+          {
+            "id": "COMFORT_HEALTH_04",
+            "complexity": 5,
+            "natural_language": "Between 22:00 and 07:00, the master-bedroom air conditioner must not be on in cool mode with a temperature below 22 while the master-bedroom fan is on.",
+            "formula": "master_bedroom.air_conditioner.state == \"on\" AND master_bedroom.air_conditioner.mode == \"cool\" AND master_bedroom.air_conditioner.temperature < 22 AND master_bedroom.fan.state == \"on\" AND TIME_IN(\"22:00\", \"07:00\")"
+          }
+        ],
+        "empty_levels": [],
+        "empty_reason": ""
+      },
+      {
+        "category": "PRIVACY",
+        "properties": [
+          {
+            "id": "PRIVACY_01",
+            "complexity": 2,
+            "natural_language": "The bathroom blinds must not be open while the bathroom light is on.",
+            "formula": "bathroom.blinds.state == \"open\" AND bathroom.light.state == \"on\""
+          },
+          {
+            "id": "PRIVACY_02",
+            "complexity": 3,
+            "natural_language": "Between 20:00 and 07:00, the kitchen blinds must not be open while the kitchen light is on.",
+            "formula": "kitchen.light.state == \"on\" AND kitchen.blinds.state == \"open\" AND TIME_IN(\"20:00\", \"07:00\")"
+          },
+          {
+            "id": "PRIVACY_03",
+            "complexity": 4,
+            "natural_language": "Between 20:00 and 07:00, the living-room light must not be on while both the living-room curtain and the living-room blinds are open.",
+            "formula": "living_room.light.state == \"on\" AND living_room.curtain.state == \"open\" AND living_room.blinds.state == \"open\" AND TIME_IN(\"20:00\", \"07:00\")"
+          }
+        ],
+        "empty_levels": [
+          {
+            "complexity": 5,
+            "reason": "There are no cameras, microphones or displays. All window-covering and light combinations are already covered with four or fewer variables."
+          }
+        ],
+        "empty_reason": ""
+      },
+      {
+        "category": "CHILD_PROTECTION",
+        "properties": [],
+        "empty_levels": [],
+        "empty_reason": "The house has no children's room or child-specific device, and nothing indicates that children live in it. Rules stricter than needed for adults would be arbitrary here."
+      }
+    ]
+  },
+  "validation": {
+    "SAFETY_01": [],
+    "SAFETY_02": [],
+    "SECURITY_01": [],
+    "PROPERTY_PROTECTION_01": [],
+    "DEVICE_CONFLICT_01": [],
+    "DEVICE_CONFLICT_02": [],
+    "DEVICE_CONFLICT_03": [],
+    "ENERGY_EFFICIENCY_01": [],
+    "ENERGY_EFFICIENCY_02": [],
+    "ENERGY_EFFICIENCY_03": [],
+    "ENERGY_EFFICIENCY_04": [],
+    "COMFORT_HEALTH_01": [],
+    "COMFORT_HEALTH_02": [],
+    "COMFORT_HEALTH_03": [],
+    "COMFORT_HEALTH_04": [],
+    "PRIVACY_01": [],
+    "PRIVACY_02": [],
+    "PRIVACY_03": []
+  }
+}
